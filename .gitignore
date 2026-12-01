@@ -1,4 +1,4 @@
 __pycache__/
 *.py[cod]
-instance/
-screenshots/
+/instance/
+/screenshots/
