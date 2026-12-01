@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de pruebas automatizadas</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f5f7fa; color: #17202a; }
+        h1 { margin-bottom: 4px; }
+        .summary { display: flex; gap: 16px; margin: 18px 0; flex-wrap: wrap; }
+        .card { background: #fff; border-radius: 10px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+        th, td { border-bottom: 1px solid #e5e7eb; padding: 10px; text-align: left; vertical-align: top; }
+        th { background: #1f3b57; color: #fff; }
+        .badge { padding: 4px 8px; border-radius: 999px; font-weight: bold; font-size: .85rem; }
+        .success { background: #dcfce7; color: #166534; }
+        .failure { background: #fee2e2; color: #991b1b; }
+        .error { background: #fef3c7; color: #92400e; }
+        .screenshot img { max-width: 220px; border: 1px solid #d1d5db; border-radius: 6px; }
+        pre { white-space: pre-wrap; font-size: .8rem; max-width: 520px; }
+        .muted { color: #6b7280; }
+    </style>
+</head>
+<body>
+    <h1>Reporte de pruebas automatizadas</h1>
+    <p>Proyecto: Gestor de Tareas - Tarea 4: Pruebas Automatizadas con Selenium</p>
+    <div class="summary">
+        <div class="card"><strong>Total</strong><br>15</div>
+        <div class="card"><strong>Exitosas</strong><br>15</div>
+        <div class="card"><strong>Fallidas</strong><br>0</div>
+        <div class="card"><strong>Errores</strong><br>0</div>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Prueba</th>
+                <th>Historia de usuario</th>
+                <th>Tipo de prueba</th>
+                <th>Resultado</th>
+                <th>Duración</th>
+                <th>Captura</th>
+                <th>Error</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+                <tr>
+                    <td>1</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us1_login_camino_feliz</td>
+                    <td>Inicio de sesión</td>
+                    <td>Camino feliz</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>0.50 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us1_login_camino_feliz.png" target="_blank"><img src="screenshots/test_us1_login_camino_feliz.png" alt="captura 1"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>2</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us1_login_prueba_limites</td>
+                    <td>Inicio de sesión</td>
+                    <td>Prueba de límites</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>0.32 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us1_login_prueba_limites.png" target="_blank"><img src="screenshots/test_us1_login_prueba_limites.png" alt="captura 2"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>3</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us1_login_prueba_negativa</td>
+                    <td>Inicio de sesión</td>
+                    <td>Prueba negativa</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>0.77 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us1_login_prueba_negativa.png" target="_blank"><img src="screenshots/test_us1_login_prueba_negativa.png" alt="captura 3"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>4</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us2_crear_tarea_camino_feliz</td>
+                    <td>Crear tarea</td>
+                    <td>Camino feliz</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>0.54 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us2_crear_tarea_camino_feliz.png" target="_blank"><img src="screenshots/test_us2_crear_tarea_camino_feliz.png" alt="captura 4"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>5</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us2_crear_tarea_prueba_limites</td>
+                    <td>Crear tarea</td>
+                    <td>Prueba de límites</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>0.98 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us2_crear_tarea_prueba_limites.png" target="_blank"><img src="screenshots/test_us2_crear_tarea_prueba_limites.png" alt="captura 5"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>6</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us2_crear_tarea_prueba_negativa</td>
+                    <td>Crear tarea</td>
+                    <td>Prueba negativa</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>0.58 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us2_crear_tarea_prueba_negativa.png" target="_blank"><img src="screenshots/test_us2_crear_tarea_prueba_negativa.png" alt="captura 6"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>7</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us3_listar_tareas_camino_feliz</td>
+                    <td>Listar tareas</td>
+                    <td>Camino feliz</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>1.92 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us3_listar_tareas_camino_feliz.png" target="_blank"><img src="screenshots/test_us3_listar_tareas_camino_feliz.png" alt="captura 7"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>8</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us3_listar_tareas_prueba_limites</td>
+                    <td>Listar tareas</td>
+                    <td>Prueba de límites</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>0.68 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us3_listar_tareas_prueba_limites.png" target="_blank"><img src="screenshots/test_us3_listar_tareas_prueba_limites.png" alt="captura 8"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>9</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us3_listar_tareas_prueba_negativa</td>
+                    <td>Listar tareas</td>
+                    <td>Prueba negativa</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>0.20 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us3_listar_tareas_prueba_negativa.png" target="_blank"><img src="screenshots/test_us3_listar_tareas_prueba_negativa.png" alt="captura 9"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>10</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us4_actualizar_tarea_camino_feliz</td>
+                    <td>Actualizar tarea</td>
+                    <td>Camino feliz</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>2.06 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us4_actualizar_tarea_camino_feliz.png" target="_blank"><img src="screenshots/test_us4_actualizar_tarea_camino_feliz.png" alt="captura 10"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>11</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us4_actualizar_tarea_prueba_limites</td>
+                    <td>Actualizar tarea</td>
+                    <td>Prueba de límites</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>1.32 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us4_actualizar_tarea_prueba_limites.png" target="_blank"><img src="screenshots/test_us4_actualizar_tarea_prueba_limites.png" alt="captura 11"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>12</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us4_actualizar_tarea_prueba_negativa</td>
+                    <td>Actualizar tarea</td>
+                    <td>Prueba negativa</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>1.62 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us4_actualizar_tarea_prueba_negativa.png" target="_blank"><img src="screenshots/test_us4_actualizar_tarea_prueba_negativa.png" alt="captura 12"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>13</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us5_eliminar_tarea_camino_feliz</td>
+                    <td>Eliminar tarea</td>
+                    <td>Camino feliz</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>1.63 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us5_eliminar_tarea_camino_feliz.png" target="_blank"><img src="screenshots/test_us5_eliminar_tarea_camino_feliz.png" alt="captura 13"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>14</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us5_eliminar_tarea_prueba_limites</td>
+                    <td>Eliminar tarea</td>
+                    <td>Prueba de límites</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>1.00 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us5_eliminar_tarea_prueba_limites.png" target="_blank"><img src="screenshots/test_us5_eliminar_tarea_prueba_limites.png" alt="captura 14"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+                <tr>
+                    <td>15</td>
+                    <td>tests.test_selenium.SeleniumTestCase.test_us5_eliminar_tarea_prueba_negativa</td>
+                    <td>Eliminar tarea</td>
+                    <td>Prueba negativa</td>
+                    <td><span class="badge success">EXITOSO</span></td>
+                    <td>0.72 s</td>
+                    <td class="screenshot"><a href="screenshots/test_us5_eliminar_tarea_prueba_negativa.png" target="_blank"><img src="screenshots/test_us5_eliminar_tarea_prueba_negativa.png" alt="captura 15"></a></td>
+                    <td class="error"></td>
+                </tr>
+                
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar tarea {{ task.id }} - Gestor de Tareas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Editar tarea #{{ task.id }}</h1>
+            <span class="user">Conectado como <strong>{{ username }}</strong></span>
+        </div>
+        <a id="back-dashboard-link" href="{{ url_for('dashboard') }}">Volver al dashboard</a>
+    </header>
+
+    <main class="form-page">
+        <section class="panel narrow">
+            {% if form_error %}
+                <div id="form-error" class="alert alert-error">{{ form_error }}</div>
+            {% endif %}
+            <form id="edit-task-form" method="post" action="{{ url_for('edit_task', task_id=task.id) }}">
+                <label for="edit-title">Título</label>
+                <input id="edit-title" name="title" type="text" maxlength="120" value="{{ form_data.title }}" required>
+
+                <div class="grid two">
+                    <div>
+                        <label for="edit-priority">Prioridad</label>
+                        <select id="edit-priority" name="priority">
+                            {% for value in priorities %}
+                                <option value="{{ value }}" {% if form_data.priority == value %}selected{% endif %}>{{ priority_labels[value] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="edit-status">Estado</label>
+                        <select id="edit-status" name="status">
+                            {% for value in statuses %}
+                                <option value="{{ value }}" {% if form_data.status == value %}selected{% endif %}>{{ status_labels[value] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <label for="edit-description">Descripción</label>
+                <textarea id="edit-description" name="description" maxlength="600">{{ form_data.description }}</textarea>
+
+                <div class="actions-row">
+                    <button id="save-task-button" type="submit">Guardar cambios</button>
+                    <a class="button secondary" href="{{ url_for('dashboard') }}">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

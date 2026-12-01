@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gestor de Tareas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Gestor de Tareas</h1>
+            <span class="user">Conectado como <strong>{{ username }}</strong></span>
+        </div>
+        <a id="logout-link" href="{{ url_for('logout') }}">Cerrar sesión</a>
+    </header>
+
+    <main class="dashboard">
+        <section class="panel">
+            <h2>Crear tarea</h2>
+            {% if form_error %}
+                <div id="form-error" class="alert alert-error">{{ form_error }}</div>
+            {% endif %}
+            <form id="create-task-form" method="post" action="{{ url_for('create_task') }}">
+                <div class="grid">
+                    <div>
+                        <label for="title">Título</label>
+                        <input id="title" name="title" type="text" maxlength="120" value="{{ form_data.title if form_data else '' }}" required>
+                    </div>
+                    <div>
+                        <label for="priority">Prioridad</label>
+                        <select id="priority" name="priority">
+                            {% for value in priorities %}
+                                <option value="{{ value }}" {% if form_data and form_data.priority == value %}selected{% endif %}>{{ priority_labels[value] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="status">Estado</label>
+                        <select id="status" name="status">
+                            {% for value in statuses %}
+                                <option value="{{ value }}" {% if (not form_data and value == 'pending') or (form_data and form_data.status == value) %}selected{% endif %}>{{ status_labels[value] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <label for="description">Descripción</label>
+                <textarea id="description" name="description" maxlength="600">{{ form_data.description if form_data else '' }}</textarea>
+                <button id="create-task-button" type="submit">Crear tarea</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Tareas registradas</h2>
+            <table id="tasks-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Descripción</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tasks-body">
+                    {% for task in tasks %}
+                        <tr id="task-row-{{ task.id }}" data-task-id="{{ task.id }}">
+                            <td>{{ task.id }}</td>
+                            <td class="task-title">{{ task.title }}</td>
+                            <td>{{ task.description }}</td>
+                            <td>{{ priority_labels[task.priority] }}</td>
+                            <td>{{ status_labels[task.status] }}</td>
+                            <td class="actions">
+                                <a id="edit-task-{{ task.id }}" class="button secondary" href="{{ url_for('edit_task', task_id=task.id) }}">Editar</a>
+                                <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}">
+                                    <button id="delete-task-{{ task.id }}" class="button danger" type="submit">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr id="empty-tasks-row">
+                            <td colspan="6" class="empty">No hay tareas registradas.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
